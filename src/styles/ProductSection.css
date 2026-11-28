@@ -1,0 +1,797 @@
+
+/* ==========================================
+   ALLORA — LUXURY COLLECTION UPGRADE
+========================================== */
+
+.va-products {
+  position: relative;
+  padding: 95px 6% 90px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 10% 5%, rgba(222, 195, 218, 0.20), transparent 35%),
+    linear-gradient(180deg, #fffafd 0%, #fff8fb 55%, #fffafd 100%);
+}
+
+/* TOP COLLECTION LABEL */
+
+.va-collection-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 17px;
+  margin-bottom: 25px;
+}
+
+.va-collection-line {
+  width: 48px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #bd8b9f);
+}
+
+.va-collection-line:last-child {
+  background: linear-gradient(90deg, #bd8b9f, transparent);
+}
+
+.va-collection-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #a66b86;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+/* HEADING */
+
+.va-products-heading {
+  max-width: 1300px;
+  margin: 0 auto 40px;
+  align-items: flex-end;
+  gap: 25px;
+}
+
+.va-heading-content {
+  max-width: 690px;
+}
+
+.va-eyebrow {
+  display: inline-block;
+  margin-bottom: 13px;
+  color: #b17c95;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.va-products-heading h2 {
+  margin: 0;
+  color: #392b37;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(39px, 5vw, 65px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -1.5px;
+}
+
+.va-products-heading h2 em {
+  color: #b47a97;
+  font-weight: 500;
+}
+
+.va-products-heading p {
+  max-width: 530px;
+  margin-top: 15px;
+  color: #8b7884;
+  font-size: 13px;
+  line-height: 1.9;
+  letter-spacing: 0.2px;
+}
+
+/* VIEW ALL */
+
+.va-view-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 22px;
+  border: 1px solid #d9b7c8;
+  border-radius: 2px;
+  background: transparent;
+  color: #80546a;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.va-view-all:hover {
+  background: #84566f;
+  border-color: #84566f;
+  color: #fff;
+  transform: translateY(-3px);
+}
+
+/* FILTER BAR */
+
+.va-filter-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  max-width: 1300px;
+  margin: 0 auto 30px;
+  padding: 17px 0;
+  border-top: 1px solid #eedfe7;
+  border-bottom: 1px solid #eedfe7;
+}
+
+.va-filter-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #9b6b83;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.va-filter-list {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.va-filter-list button {
+  padding: 10px 17px;
+  border: 1px solid transparent;
+  border-radius: 30px;
+  background: transparent;
+  color: #8e7885;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  transition: all 0.25s ease;
+}
+
+.va-filter-list button:hover {
+  border-color: #e4c9d7;
+  color: #8c5973;
+}
+
+.va-filter-list button.active {
+  border-color: #86566e;
+  background: #86566e;
+  color: #fff;
+  box-shadow: 0 5px 15px rgba(134, 86, 110, 0.16);
+}
+
+.va-product-count {
+  color: #a68c9a;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  white-space: nowrap;
+}
+
+/* CATEGORY BREADCRUMB */
+
+.va-filter-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 25px;
+  padding: 14px 18px;
+  border: 1px solid #eedde6;
+  background: #fff;
+  color: #876078;
+  font-size: 12px;
+}
+
+.va-breadcrumb-divider {
+  padding: 0 10px;
+  color: #c7a1b5;
+}
+
+.va-filter-info button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  background: transparent;
+  color: #a36d86;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+/* PRODUCT GRID */
+
+.va-products-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 30px 22px;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+/* PRODUCT CARD */
+
+.va-product-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #f0e5eb;
+  border-radius: 3px;
+  background: #fff;
+  box-shadow: 0 5px 22px rgba(94, 61, 79, 0.035);
+  animation: vaCardReveal 0.65s ease both;
+  animation-delay: calc(var(--card-index, 0) * 60ms);
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.va-product-card:hover {
+  transform: translateY(-7px);
+  border-color: #e3c4d4;
+  box-shadow: 0 17px 38px rgba(102, 64, 85, 0.12);
+}
+
+@keyframes vaCardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* PRODUCT IMAGE */
+
+.va-product-image {
+  position: relative;
+  height: auto;
+  aspect-ratio: 4 / 4.5;
+  overflow: hidden;
+  background: #f9f1f5;
+  cursor: pointer;
+}
+
+.va-product-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.75s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.va-product-card:hover .va-product-image img {
+  transform: scale(1.075);
+}
+
+.va-image-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(35, 20, 30, 0.08),
+    transparent 30%,
+    transparent 70%,
+    rgba(35, 20, 30, 0.04)
+  );
+}
+
+/* TAG */
+
+.va-product-tag {
+  position: absolute;
+  top: 15px;
+  left: 14px;
+  z-index: 2;
+  padding: 8px 11px;
+  border-radius: 2px;
+  background: #895d75;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  box-shadow: 0 3px 10px rgba(55, 35, 47, 0.12);
+}
+
+/* WISHLIST */
+
+.va-wishlist {
+  position: absolute;
+  top: 13px;
+  right: 13px;
+  z-index: 3;
+  display: grid;
+  width: 37px;
+  height: 37px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.91);
+  color: #875c73;
+  backdrop-filter: blur(8px);
+  transition: all 0.25s ease;
+}
+
+.va-wishlist:hover {
+  transform: scale(1.1);
+  background: #fff;
+}
+
+/* QUICK ADD */
+
+.va-quick-add {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  left: 12px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 43px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.95);
+  color: #765065;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  opacity: 0;
+  transform: translateY(9px);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+}
+
+.va-product-card:hover .va-quick-add,
+.va-quick-add:focus-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.va-quick-add:hover:not(:disabled) {
+  background: #85566f;
+  color: #fff;
+}
+
+.va-quick-add:disabled {
+  opacity: 1;
+  transform: none;
+  cursor: not-allowed;
+}
+
+/* PRODUCT INFORMATION */
+
+.va-product-info {
+  padding: 19px 16px 17px;
+  background: #fff;
+}
+
+.va-product-info .product-category {
+  display: block;
+  margin-bottom: 8px;
+  color: #b08a9d;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.va-product-info h3 {
+  min-height: 43px;
+  margin: 0 0 13px;
+  color: #463440;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+
+.va-product-info h3:hover {
+  color: #b16f8e;
+}
+
+/* PRICE */
+
+.va-product-prices {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.va-product-prices strong {
+  color: #80536a;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.va-product-prices del {
+  color: #b8a7b0;
+  font-size: 11px;
+}
+
+.va-product-saving {
+  display: inline-block;
+  margin-top: 9px;
+  color: #a26a85;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.va-card-bottom-line {
+  width: 35px;
+  height: 1px;
+  margin-top: 15px;
+  background: #d8b6c8;
+  transition: width 0.3s ease;
+}
+
+.va-product-card:hover .va-card-bottom-line {
+  width: 75px;
+}
+
+/* EMPTY / LOADING */
+
+.va-products-message {
+  min-height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  color: #9a7187;
+}
+
+.va-products-message h3 {
+  margin: 14px 0 5px;
+  color: #523c4b;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 28px;
+}
+
+.va-products-message p {
+  color: #9a8791;
+  font-size: 12px;
+}
+
+.va-empty-icon {
+  display: grid;
+  width: 65px;
+  height: 65px;
+  place-items: center;
+  border: 1px solid #ead5e0;
+  border-radius: 50%;
+  color: #a87590;
+  background: #fff;
+}
+
+/* BOTTOM */
+
+.va-products-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  max-width: 1300px;
+  margin: 48px auto 0;
+  padding-top: 22px;
+  border-top: 1px solid #eedfe7;
+}
+
+.va-products-bottom > span {
+  color: #ad879a;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.va-products-bottom button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 19px;
+  border: 1px solid #d9b7c8;
+  background: transparent;
+  color: #80546a;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.va-products-bottom button:hover {
+  background: #85566f;
+  color: #fff;
+}
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+  .va-products {
+    padding: 75px 4%;
+  }
+
+  .va-products-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px 16px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+  .va-products {
+    padding: 58px 15px 60px;
+  }
+
+  .va-collection-top {
+    margin-bottom: 19px;
+    gap: 10px;
+  }
+
+  .va-collection-line {
+    width: 25px;
+  }
+
+  .va-collection-label {
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+
+  .va-products-heading {
+    display: block;
+    margin-bottom: 25px;
+  }
+
+  .va-products-heading h2 {
+    font-size: 39px;
+    line-height: 1.08;
+  }
+
+  .va-products-heading p {
+    font-size: 11px;
+    line-height: 1.8;
+  }
+
+  .va-view-all {
+    margin-top: 14px;
+    padding: 11px 15px;
+    font-size: 9px;
+  }
+
+  .va-filter-wrapper {
+    display: block;
+    padding: 13px 0;
+    margin-bottom: 20px;
+  }
+
+  .va-filter-title {
+    margin-bottom: 12px;
+  }
+
+  .va-filter-list {
+    justify-content: flex-start;
+    gap: 5px;
+  }
+
+  .va-filter-list button {
+    padding: 9px 12px;
+    font-size: 9px;
+  }
+
+  .va-product-count {
+    display: block;
+    margin-top: 12px;
+    font-size: 8px;
+  }
+
+  .va-products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px 11px;
+  }
+
+  .va-product-image {
+    aspect-ratio: 4 / 4.8;
+  }
+
+  .va-product-info {
+    padding: 13px 10px 12px;
+  }
+
+  .va-product-info h3 {
+    min-height: 39px;
+    margin-bottom: 9px;
+    font-size: 17px;
+  }
+
+  .va-product-info .product-category {
+    font-size: 8px;
+    letter-spacing: 0.7px;
+  }
+
+  .va-product-prices {
+    gap: 6px;
+  }
+
+  .va-product-prices strong {
+    font-size: 11px;
+  }
+
+  .va-product-prices del {
+    font-size: 9px;
+  }
+
+  .va-product-saving {
+    font-size: 8px;
+  }
+
+  .va-product-tag {
+    top: 8px;
+    left: 8px;
+    padding: 6px 7px;
+    font-size: 7px;
+    letter-spacing: 0.6px;
+  }
+
+  .va-wishlist {
+    top: 7px;
+    right: 7px;
+    width: 31px;
+    height: 31px;
+  }
+
+  .va-wishlist svg {
+    width: 15px;
+  }
+
+  .va-quick-add {
+    right: 7px;
+    bottom: 7px;
+    left: 7px;
+    min-height: 35px;
+    font-size: 8px;
+    letter-spacing: 0.7px;
+    opacity: 1;
+    transform: none;
+  }
+
+  .va-quick-add svg {
+    width: 13px;
+  }
+
+  .va-filter-info {
+    align-items: flex-start;
+    font-size: 10px;
+  }
+
+  .va-products-bottom {
+    margin-top: 30px;
+  }
+
+  .va-products-bottom > span {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  .va-products-bottom button {
+    padding: 10px 12px;
+    font-size: 8px;
+  }
+}
+
+/* ACCESSIBILITY: REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .va-product-card,
+  .va-product-image img,
+  .va-quick-add,
+  .va-wishlist {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* ==========================================
+   ALLORA — MULTIPLE PREMIUM PRODUCT BADGES
+========================================== */
+
+.va-product-badges {
+  position: absolute;
+  top: 14px;
+  left: 13px;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  max-width: calc(100% - 65px);
+  pointer-events: none;
+}
+
+.va-product-badges .va-product-tag {
+  position: relative;
+  top: auto;
+  left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  max-width: 100%;
+  padding: 8px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 2px;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.15px;
+  line-height: 1.2;
+  box-shadow: 0 4px 13px rgba(45, 25, 38, 0.16);
+  backdrop-filter: blur(8px);
+}
+
+/* NEW */
+.va-tag-new {
+  background: linear-gradient(135deg, #a77b91, #80546e);
+}
+
+/* SALE */
+.va-tag-sale {
+  background: linear-gradient(135deg, #b86e89, #8e405f);
+}
+
+/* POPULAR */
+.va-tag-popular {
+  background: linear-gradient(135deg, #9a7a9e, #705275);
+}
+
+/* TRENDING */
+.va-tag-trending {
+  background: linear-gradient(135deg, #806d9e, #57446f);
+}
+
+/* DISCOUNT */
+.va-product-badges .va-tag-discount {
+  background: linear-gradient(135deg, #d09ab0, #ad6687);
+}
+
+/* OUT OF STOCK */
+.va-product-badges .va-tag-stock {
+  background: rgba(62, 48, 59, 0.92);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* MOBILE BADGES */
+@media (max-width: 650px) {
+  .va-product-badges {
+    top: 8px;
+    left: 8px;
+    gap: 5px;
+    max-width: calc(100% - 48px);
+  }
+
+  .va-product-badges .va-product-tag {
+    padding: 6px 7px;
+    font-size: 7px;
+    letter-spacing: 0.55px;
+  }
+}
+

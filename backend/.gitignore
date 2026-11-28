@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Google service account private key
+/backend/serviceAccountKey.json
+# Private credentials - NEVER upload
+.env
+.env.*
+!.env.example
+backend/serviceAccountKey.json

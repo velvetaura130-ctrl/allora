@@ -1,0 +1,310 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+/* =====================================
+   ALLORA — LUXURY REVIEWS
+===================================== */
+
+.luxury-reviews {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 115px 7%;
+  background:
+    radial-gradient(circle at 5% 10%, #f1e3f5, transparent 32%),
+    radial-gradient(circle at 95% 90%, #f9e5ed, transparent 32%),
+    linear-gradient(135deg, #fff, #fcf8fd);
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* BACKGROUND DECORATION */
+
+.luxury-reviews::before,
+.luxury-reviews::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border: 1px solid #c6a1c522;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: reviewFloat 12s ease-in-out infinite;
+}
+
+.luxury-reviews::before {
+  width: 380px;
+  height: 380px;
+  top: -180px;
+  left: -190px;
+}
+
+.luxury-reviews::after {
+  width: 450px;
+  height: 450px;
+  right: -240px;
+  bottom: -200px;
+  animation-delay: 2s;
+}
+
+/* HEADING */
+
+.reviews-heading {
+  text-align: center;
+  margin-bottom: 70px;
+  animation: reviewReveal 1s ease both;
+}
+
+.reviews-heading > span {
+  color: #a47b57;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 5px;
+}
+
+.reviews-heading h2 {
+  margin: 17px 0 12px;
+  color: #382244;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(42px, 5vw, 65px);
+  font-weight: 500;
+  letter-spacing: -1px;
+}
+
+.reviews-heading p {
+  color: #918397;
+  font-size: 12px;
+  letter-spacing: .7px;
+  line-height: 1.9;
+}
+
+/* REVIEW GRID */
+
+.reviews-grid {
+  max-width: 1250px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+/* REVIEW CARD */
+
+.review-card {
+  position: relative;
+  padding: 40px 32px;
+  min-height: 300px;
+  background: rgba(255, 255, 255, .78);
+  border: 1px solid #eadce9;
+  box-shadow: 0 15px 45px rgba(66, 37, 77, .07);
+  backdrop-filter: blur(12px);
+  transition:
+    transform .55s ease,
+    box-shadow .55s ease,
+    border-color .55s ease;
+  animation: reviewReveal .9s ease both;
+}
+
+.review-card:nth-child(1) {
+  animation-delay: .1s;
+}
+
+.review-card:nth-child(2) {
+  animation-delay: .25s;
+}
+
+.review-card:nth-child(3) {
+  animation-delay: .4s;
+}
+
+.review-card:hover {
+  transform: translateY(-10px);
+  border-color: #c5a16f;
+  box-shadow: 0 25px 55px rgba(66, 37, 77, .14);
+}
+
+/* QUOTE ICON */
+
+.review-quote {
+  position: absolute;
+  top: 24px;
+  right: 25px;
+  color: #d9c2dd;
+  opacity: .65;
+  transition: transform .5s ease, color .5s ease;
+}
+
+.review-card:hover .review-quote {
+  color: #bd94c5;
+  transform: rotate(-12deg) scale(1.1);
+}
+
+/* STARS */
+
+.review-stars {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 24px;
+  color: #c39a61;
+}
+
+/* REVIEW TEXT */
+
+.review-text {
+  color: #65576b;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 23px;
+  font-weight: 500;
+  line-height: 1.55;
+  margin-bottom: 30px;
+}
+
+/* CUSTOMER DETAILS */
+
+.review-customer {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-top: 20px;
+  border-top: 1px solid #eee4ef;
+}
+
+.review-avatar {
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #dfc5e5, #f5dce8);
+  color: #573c62;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 600;
+  box-shadow: 0 5px 15px #57336f15;
+}
+
+.review-customer h3 {
+  color: #392344;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+
+.review-customer span {
+  color: #a18fa5;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+/* BOTTOM BRAND TEXT */
+
+.reviews-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 65px;
+  text-align: center;
+}
+
+.reviews-bottom span {
+  color: #a47b57;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 4px;
+}
+
+.reviews-bottom strong {
+  color: #573c62;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 27px;
+  letter-spacing: 5px;
+}
+
+/* ANIMATIONS */
+
+@keyframes reviewReveal {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes reviewFloat {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+
+  50% {
+    transform: translate(20px, -20px);
+  }
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .luxury-reviews {
+    padding: 90px 5%;
+  }
+
+  .reviews-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .review-card:last-child {
+    grid-column: span 2;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .luxury-reviews {
+    padding: 75px 5%;
+  }
+
+  .reviews-heading {
+    margin-bottom: 42px;
+  }
+
+  .reviews-heading h2 {
+    font-size: 43px;
+  }
+
+  .reviews-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .review-card,
+  .review-card:last-child {
+    grid-column: auto;
+    min-height: auto;
+    padding: 32px 25px;
+  }
+
+  .review-text {
+    font-size: 22px;
+  }
+
+  .reviews-bottom {
+    margin-top: 45px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .luxury-reviews *,
+  .luxury-reviews *::before,
+  .luxury-reviews *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

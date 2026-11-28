@@ -1,0 +1,852 @@
+
+/* =========================================
+   ALLORA — SIGNATURE LUXURY HEADER
+   Complete CSS Replacement
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --va-primary: #76536b;
+  --va-primary-dark: #4c3548;
+  --va-accent: #c18ba5;
+  --va-rose: #e5bdce;
+  --va-gold: #c6a477;
+  --va-bg: #fffafd;
+  --va-text: #594655;
+  --va-border: #f0e4eb;
+}
+
+/* MAIN HEADER */
+
+.va-header,
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  background: rgba(255, 250, 253, 0.96);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 5px 30px rgba(76, 53, 72, 0.07);
+}
+
+/* ANNOUNCEMENT BAR */
+
+.va-header-top,
+.header-top {
+  min-height: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 7px 12px;
+  background: linear-gradient(
+    100deg,
+    #4c3548,
+    #79566f,
+    #a47b91,
+    #4c3548
+  );
+  background-size: 250% 100%;
+  color: white;
+  animation: vaAnnouncement 12s ease infinite;
+}
+
+.va-header-top p,
+.header-top p {
+  margin: 0;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2.3px;
+  text-align: center;
+}
+
+/* HEADER MAIN */
+
+.va-header-main,
+.header-main {
+  position: relative;
+  width: 100%;
+  max-width: 1600px;
+  min-height: 94px;
+  margin: auto;
+  padding: 0 6%;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 25px;
+  border-bottom: 1px solid var(--va-border);
+}
+
+/* LOGO */
+
+.va-logo,
+.logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  text-decoration: none;
+  color: var(--va-primary-dark);
+}
+
+.va-logo-name,
+.logo {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 36px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  line-height: 1;
+  background: linear-gradient(
+    100deg,
+    #60445b,
+    #c18ba5,
+    #a47b91,
+    #60445b
+  );
+  background-size: 250% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: vaLogoShimmer 8s linear infinite;
+  transition: letter-spacing 0.35s ease;
+}
+
+.va-logo:hover .va-logo-name,
+.logo:hover {
+  letter-spacing: 4.5px;
+}
+
+.va-logo small {
+  margin-top: 9px;
+  color: #aa8297;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 3px;
+}
+
+/* NAVIGATION */
+
+.va-main-navigation,
+.nav-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 38px;
+}
+
+.va-main-navigation > a,
+.va-category-trigger,
+.va-offers-nav,
+.nav-links a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 13px 0;
+  border: none;
+  background: transparent;
+  color: var(--va-text);
+  text-decoration: none;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.1px;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.va-main-navigation > a::after,
+.va-category-trigger::after,
+.va-offers-nav::after,
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 5px;
+  width: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--va-accent), var(--va-gold));
+  transition: width 0.35s ease;
+}
+
+.va-main-navigation > a:hover::after,
+.va-category-trigger:hover::after,
+.va-offers-nav:hover::after,
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.va-main-navigation > a:hover,
+.va-category-trigger:hover,
+.va-offers-nav:hover,
+.nav-links a:hover {
+  color: var(--va-accent);
+}
+
+/* CATEGORY DROPDOWN */
+
+.va-category-nav {
+  position: relative;
+}
+
+.va-category-trigger svg {
+  transition: transform 0.3s ease;
+}
+
+.va-category-trigger .va-chevron-open {
+  transform: rotate(180deg);
+}
+
+.va-category-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  width: 320px;
+  max-height: 430px;
+  overflow-y: auto;
+  padding: 23px;
+  border: 1px solid #efdee7;
+  border-radius: 4px;
+  background: #fffafd;
+  box-shadow: 0 20px 55px rgba(76, 53, 72, 0.15);
+  transform: translateX(-50%);
+  animation: vaDropdown 0.25s ease both;
+}
+
+.va-dropdown-heading {
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--va-border);
+}
+
+.va-dropdown-heading > span {
+  color: var(--va-accent);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+}
+
+.va-dropdown-heading h3 {
+  margin: 7px 0 0;
+  color: var(--va-primary-dark);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.va-dropdown-list {
+  display: flex;
+  flex-direction: column;
+  padding-top: 10px;
+}
+
+.va-dropdown-list button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 5px;
+  border: none;
+  border-bottom: 1px solid #f5edf1;
+  background: transparent;
+  color: #705567;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.va-dropdown-list button:hover {
+  padding-left: 13px;
+  color: #b16e8d;
+  background: #fff5fa;
+}
+
+.va-dropdown-list button > svg {
+  margin-left: auto;
+}
+
+.va-dropdown-category-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 50%;
+  background: #f8edf3;
+  color: #a46c86;
+}
+
+.va-dropdown-category-name {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.va-dropdown-empty {
+  padding: 15px 0;
+  color: #9c8291;
+  font-size: 12px;
+}
+
+/* HEADER ACTIONS */
+
+.va-header-actions,
+.header-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 22px;
+  color: var(--va-primary);
+}
+
+.va-header-actions > button,
+.va-header-actions > a,
+.header-actions > button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.va-header-actions > button:hover,
+.va-header-actions > a:hover,
+.header-actions > button:hover {
+  color: var(--va-accent);
+  transform: translateY(-3px);
+}
+
+.va-header-actions svg,
+.header-actions svg {
+  width: 21px;
+  height: 21px;
+  stroke-width: 1.6;
+}
+
+/* CART */
+
+.header-cart-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+  text-decoration: none;
+}
+
+.cart-count {
+  position: absolute;
+  top: -8px;
+  right: -9px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #a46b87, #c18ba5);
+  color: white;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+/* SEARCH PANEL */
+
+.va-search-panel,
+.header-search-panel {
+  padding: 20px 6%;
+  border-top: 1px solid var(--va-border);
+  background: #fffafd;
+  animation: vaSearchReveal 0.3s ease;
+}
+
+.va-search-panel form,
+.header-search-panel form {
+  max-width: 800px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid #ead9e3;
+  border-radius: 3px;
+  background: white;
+  color: #96739b;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.va-search-panel form:focus-within,
+.header-search-panel form:focus-within {
+  border-color: var(--va-accent);
+  box-shadow: 0 5px 20px rgba(193, 139, 165, 0.12);
+}
+
+.va-search-panel input,
+.header-search-panel input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--va-primary-dark);
+  font-size: 13px;
+}
+
+.va-search-panel form button,
+.header-search-panel form button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 2px;
+  background: linear-gradient(110deg, #60445b, #98718a);
+  color: white;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.va-search-panel form button:hover,
+.header-search-panel form button:hover {
+  background: #4c3548;
+  box-shadow: 0 5px 15px #60445b30;
+}
+
+.va-search-panel .search-message,
+.search-message {
+  max-width: 800px;
+  margin: 10px auto 0;
+  color: #9b6882;
+  font-size: 11px;
+}
+
+/* MENU BUTTON */
+
+.menu-btn {
+  display: none;
+  border: none;
+  background: transparent;
+  color: var(--va-primary);
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.menu-btn:hover {
+  color: var(--va-accent);
+  transform: rotate(90deg);
+}
+
+/* MOBILE MENU OVERLAY */
+
+.menu-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 99999 !important;
+  display: flex;
+  justify-content: flex-start;
+  background: rgba(35, 20, 40, 0.48);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: vaMenuFade 0.25s ease;
+}
+
+/* MOBILE DRAWER */
+
+.customer-drawer,
+.va-customer-drawer {
+  position: relative !important;
+  z-index: 100000 !important;
+  width: min(370px, 88vw);
+  height: 100vh;
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow-y: auto;
+  padding: 30px 26px;
+  background: linear-gradient(150deg, #ffffff 50%, #fbf0f7);
+  box-shadow: 15px 0 50px rgba(53, 28, 58, 0.16);
+  animation: vaDrawerOpen 0.35s cubic-bezier(.22,.8,.3,1);
+}
+
+.drawer-top {
+  position: sticky;
+  top: -30px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0 22px;
+  border-bottom: 1px solid var(--va-border);
+  background: #fffafd;
+}
+
+.drawer-top span {
+  color: var(--va-accent);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.drawer-top h2 {
+  margin: 7px 0 0;
+  color: var(--va-primary-dark);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 34px;
+  font-weight: 500;
+}
+
+.drawer-close {
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #eee1ef;
+  border-radius: 50%;
+  background: white;
+  color: var(--va-primary);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.drawer-close:hover {
+  background: var(--va-primary);
+  color: white;
+  transform: rotate(90deg);
+}
+
+.drawer-welcome {
+  margin: 25px 0 32px;
+  padding: 22px 20px;
+  border: 1px solid #f0dfe9;
+  border-radius: 5px;
+  background: linear-gradient(120deg, #f8edf4, #fff4f8);
+}
+
+.drawer-welcome span {
+  color: #a57aa2;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.drawer-welcome p {
+  margin: 9px 0 0;
+  color: #604968;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 21px;
+}
+
+.drawer-section-title {
+  margin-bottom: 13px;
+  color: #b58ba9;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.drawer-item {
+  width: 100%;
+  min-height: 55px;
+  padding: 10px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: none;
+  border-bottom: 1px solid #f1eaf1;
+  background: transparent;
+  color: #55405b;
+  font-family: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.drawer-item:hover {
+  padding-left: 15px;
+  color: #a16b99;
+  background: #fcf7fc;
+}
+
+.drawer-item > svg {
+  color: #bd9abc;
+  transition: transform 0.25s ease;
+}
+
+.drawer-item:hover > svg {
+  transform: translateX(4px);
+}
+
+.drawer-item-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.drawer-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: #f8eff8;
+  color: #966e99;
+  font-size: 16px;
+}
+
+.drawer-shopping {
+  margin-top: 30px;
+  padding: 21px;
+  border: 1px solid #eddfed;
+  border-radius: 5px;
+  background: white;
+}
+
+.drawer-shopping > div > span {
+  color: #b58ba9;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.drawer-shopping p {
+  margin: 8px 0 17px;
+  color: #88758a;
+  font-size: 12px;
+}
+
+.drawer-bag-button {
+  width: 100%;
+  padding: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  border-radius: 3px;
+  background: linear-gradient(110deg, #60445b, #a47b91);
+  color: white;
+  text-decoration: none;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  transition: all 0.3s ease;
+}
+
+.drawer-bag-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px #b18aab55;
+}
+
+.drawer-bottom {
+  margin-top: 30px;
+  color: #c09bb9;
+  font-size: 8px;
+  letter-spacing: 3px;
+  text-align: center;
+}
+
+/* ANIMATIONS */
+
+@keyframes vaAnnouncement {
+  0%, 100% { background-position: 0% center; }
+  50% { background-position: 100% center; }
+}
+
+@keyframes vaLogoShimmer {
+  to { background-position: 250% center; }
+}
+
+@keyframes vaDropdown {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@keyframes vaSearchReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes vaMenuFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes vaDrawerOpen {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+  .va-header-main,
+  .header-main {
+    padding: 0 3%;
+  }
+
+  .va-main-navigation,
+  .nav-links {
+    gap: 20px;
+  }
+
+  .va-main-navigation > a,
+  .va-category-trigger,
+  .va-offers-nav,
+  .nav-links a {
+    font-size: 10px;
+  }
+
+  .va-header-actions,
+  .header-actions {
+    gap: 15px;
+  }
+
+  .va-logo-name,
+  .logo {
+    font-size: 30px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+  .va-header-top,
+  .header-top {
+    min-height: 25px;
+    padding: 6px 5px;
+  }
+
+  .va-header-top p,
+  .header-top p {
+    font-size: 7px;
+    letter-spacing: 1.2px;
+  }
+
+  .va-header-main,
+  .header-main {
+    min-height: 72px;
+    padding: 0 15px;
+    grid-template-columns: 35px 1fr 65px;
+    gap: 5px;
+  }
+
+  .menu-btn {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  .menu-btn svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  .va-logo {
+    justify-self: center;
+  }
+
+  .va-logo-name,
+  .logo {
+    font-size: 23px;
+    letter-spacing: 2px;
+  }
+
+  .va-logo small {
+    margin-top: 6px;
+    font-size: 6px;
+    letter-spacing: 1.5px;
+  }
+
+  .va-main-navigation,
+  .nav-links {
+    display: none;
+  }
+
+  .va-header-actions,
+  .header-actions {
+    gap: 13px;
+  }
+
+  .va-header-actions svg,
+  .header-actions svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .va-search-panel,
+  .header-search-panel {
+    padding: 13px;
+  }
+
+  .va-search-panel form,
+  .header-search-panel form {
+    gap: 8px;
+    padding: 9px;
+  }
+
+  .va-search-panel form button,
+  .header-search-panel form button {
+    padding: 10px;
+    font-size: 8px;
+  }
+
+  .va-category-dropdown {
+    display: none;
+  }
+
+  .customer-drawer,
+  .va-customer-drawer {
+    padding: 25px 22px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+  .va-header-main,
+  .header-main {
+    padding: 0 10px;
+  }
+
+  .va-logo-name,
+  .logo {
+    font-size: 20px;
+  }
+
+  .va-header-actions,
+  .header-actions {
+    gap: 9px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .va-header *,
+  .header *,
+  .menu-overlay,
+  .customer-drawer,
+  .va-customer-drawer {
+    animation: none !important;
+    transition: none !important;
+  }
+}
